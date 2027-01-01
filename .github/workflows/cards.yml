@@ -1,0 +1,46 @@
+name: profile cards
+
+on:
+  push:
+    paths:
+      - ".github/workflows/cards.yml"
+  schedule:
+    - cron: "40 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stats
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&hide_rank=true&bg_color=071220&title_color=5bb8ff&icon_color=5bb8ff&text_color=c9e4fb&border_color=1f78c4
+          path: assets/stats.svg
+          fail_on_error: "true"
+      - name: Streak
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1.8.2
+        with:
+          options: user=${{ github.repository_owner }}&background=071220&border=1f78c4&stroke=1f78c4&ring=5bb8ff&fire=5bb8ff&currStreakNum=ffffff&sideNums=5bb8ff&currStreakLabel=5bb8ff&sideLabels=c9e4fb&dates=8fb6d6
+          path: assets/streak.svg
+      - name: Languages
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&bg_color=071220&title_color=5bb8ff&text_color=c9e4fb&border_color=1f78c4
+          path: assets/languages.svg
+          fail_on_error: "true"
+      - name: Save the cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch "assets/snake-*.svg"
+          git add assets
+          git diff --cached --quiet || git commit -m "Update profile cards"
+          git push
