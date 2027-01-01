@@ -73,13 +73,13 @@
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 
 ---
-## 🐍 Contributions
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/snake-light.svg">
-  <img src="assets/snake-dark.svg" width="100%" alt="Snake moving across my GitHub contribution graph">
-</picture>
+## 📊 GitHub Stats
+
+<p align="center">
+  <img src="assets/streak.svg" alt="GitHub contribution streak"><br>
+  <img src="assets/languages.svg" alt="Most used languages">
+</p>
 
 ---
 
